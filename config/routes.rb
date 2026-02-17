@@ -11,4 +11,19 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  # all restaurants
+  get "restaurants", to: "restaurants#index", as: :restaurants
+  # new restaurants
+  get "restaurants/new", to: "restaurants#new"
+  post "restaurants", to: "restaurants#create"
+  # show restaurants
+  get "restaurants/:id", to: "restaurants#show", as: :restaurant
+  # edit restaurant
+  get "restaurants/:id/edit", to: "restaurants#edit"
+  patch "restaurants/:id", to: "restaurants#update"
+  # delete restaurant
+  delete "restaurants/:id", to: "restaurants#destroy"
+
+
 end
